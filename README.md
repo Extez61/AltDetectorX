@@ -8,7 +8,7 @@ A PowerShell tool that finds Minecraft accounts (alts) used on a Windows PC and 
 
 ### Is it safe? Check it yourself
 
-If you want to be sure before running the script, paste the prompt below into any AI assistant (ChatGPT, Claude, Gemini, etc.):
+If you want to be sure before running the script, paste the prompt below into any AI assistant (ChatGPT, Gemini, etc.):
 
 ```text
 Review this PowerShell script: https://raw.githubusercontent.com/Extez61/AltDetectorX/main/AltDetectorX.ps1
@@ -50,6 +50,21 @@ To run it manually:
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\AltDetectorX.ps1 -Lang EN
 ```
+
+### Linux version
+
+A separate Linux version with the same features is in the [linux](linux) folder. Paste this into a terminal:
+
+```bash
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/Extez61/AltDetectorX/main/linux/start.sh || wget -qO- https://raw.githubusercontent.com/Extez61/AltDetectorX/main/linux/start.sh)"
+```
+
+- Requires bash 4 or newer and `curl` or `wget` (for example `sudo apt install curl`). Nothing else needs to be installed.
+- It asks for the language, then asks for root permission with `sudo` in the same terminal, then opens the menu.
+- The menu, scan screen, report, language support, hiding the user name, saving the report and the signature protection work the same as on Windows.
+- Linux equivalents of the Windows checks: the Trash (`~/.local/share/Trash`) instead of the Recycle Bin, Timeshift / Snapper / btrfs snapshots instead of shadow copies, shell history (`rm`, `shred`, `history -c`) instead of Prefetch, `chattr +i` and permissions instead of ACLs, and mounted Windows partitions (dual boot or WSL) are scanned too. The USN journal has no Linux equivalent.
+
+To run it manually: `bash linux/altdetectorx.sh`. Parameters: `--lang EN|TR`, `--mode quick|normal|deep`, `--paths`, `--export FILE`, `--hide-user`, `--no-windows`, `--no-menu`, `--no-elevate`, `--threads N`.
 
 ### Language support
 
@@ -106,7 +121,7 @@ Windows'ta kullanılmış Minecraft hesaplarını (altları) ve iz silme belirti
 
 ### Güvenli mi? Kendin denetlet
 
-Bu script'i çalıştırmadan önce emin olmak istiyorsan, aşağıdaki promptu herhangi bir yapay zekaya (ChatGPT, Claude, Gemini vb.) yapıştır:
+Bu script'i çalıştırmadan önce emin olmak istiyorsan, aşağıdaki promptu herhangi bir yapay zekaya (ChatGPT, Gemini vb.) yapıştır:
 
 ```text
 Şu PowerShell script'ini incele: https://raw.githubusercontent.com/Extez61/AltDetectorX/main/AltDetectorX.ps1
@@ -148,6 +163,21 @@ Elle çalıştırmak için:
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\AltDetectorX.ps1
 ```
+
+### Linux sürümü
+
+Aynı özelliklere sahip ayrı bir Linux sürümü [linux](linux) klasöründe. Terminale yapıştırın:
+
+```bash
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/Extez61/AltDetectorX/main/linux/start.sh || wget -qO- https://raw.githubusercontent.com/Extez61/AltDetectorX/main/linux/start.sh)"
+```
+
+- Bash 4 ya da üstü ve `curl` veya `wget` gerekir (ör. `sudo apt install curl`). Başka bir şey kurmak gerekmez.
+- Önce dili sorar, ardından aynı terminalde `sudo` ile root izni ister, sonra menüyü açar.
+- Menü, tarama ekranı, rapor, dil desteği, kullanıcı adını gizleme, raporu kaydetme ve imza koruması Windows sürümüyle aynı çalışır.
+- Windows kontrollerinin Linux karşılıkları: çöp kutusu için `~/.local/share/Trash`, gölge kopyalar için Timeshift / Snapper / btrfs anlık görüntüleri, Prefetch için terminal geçmişi (`rm`, `shred`, `history -c`), ACL için `chattr +i` ve izinler; ayrıca bağlı Windows bölümleri (dual boot ya da WSL) de taranır. USN günlüğünün Linux'ta karşılığı yoktur.
+
+Elle çalıştırmak için: `bash linux/altdetectorx.sh`. Parametreler: `--lang EN|TR`, `--mode quick|normal|deep`, `--paths`, `--export DOSYA`, `--hide-user`, `--no-windows`, `--no-menu`, `--no-elevate`, `--threads N`.
 
 ### Dil desteği
 
