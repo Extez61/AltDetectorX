@@ -100,6 +100,20 @@ Turkish text is built into the script. English text is kept in [lang/en.json](la
 
 Administrator rights are required for all of the deleted file checks.
 
+### Security checks
+
+The last scan stage checks that the scan itself can be trusted and looks for traces that are relevant to the check. Its findings are listed among the warnings with the `[Security]` tag.
+
+- **Earlier copies and runs** of the tool: older temporary folders, reports, copies and files deleted earlier
+- **Browser and command history** entries related to the tool or to the check (Chromium browsers, Firefox, PowerShell / shell history, Run and Recent items, download origin records)
+- **The download path:** `hosts`, proxy settings, `curlrc` / `wgetrc`, network environment variables, fake `curl`, invalid signatures, untrusted root certificates
+- **The PowerShell / shell environment:** IFEO redirects, fake modules, foreign DLLs, debuggers, background scripts and tools that interfere with the scan
+- **Records the scan relies on:** event logs, clock changes, logging services, BAM, hidden drives and partitions
+
+The launchers ignore `curlrc` / `wgetrc`, use `System32\curl.exe` directly on Windows and check every downloaded file against the commit SHA on GitHub; if a file was changed on the way, the launcher stops.
+
+These checks can also be run on their own: `security\SecurityCheck.ps1` (Windows) and `security/security-check.sh` (Linux), with the same `-Lang`, `-Mode`, `-Export`, `-NoElevate` parameters. After changing the check code, run `python3 security/sync.py` to copy it into the main scripts.
+
 ### Inspiration
 
 This project was inspired by the [Alt-Detector.ps1](https://github.com/Enr1c0o/Powershell-Scripts/blob/main/Alt-Detector.ps1) script in the [Enr1c0o/Powershell-Scripts](https://github.com/Enr1c0o/Powershell-Scripts) repository.
@@ -212,6 +226,20 @@ Türkçe metinler script'in içindedir. İngilizce metinler [lang/en.json](lang/
 - **Diğer:** açık Java süreçleri, WSL dağıtımları, dual boot Linux bölümleri ve sanal makine diskleri
 
 Silinmiş dosya kontrollerinin tamamı için yönetici yetkisi gerekir.
+
+### Güvenlik kontrolleri
+
+Taramanın son aşaması, taramanın kendisine güvenilebildiğini kontrol eder ve kontrolle ilgili izlere bakar. Bulgular uyarılar arasında `[Güvenlik]` etiketiyle listelenir.
+
+- Aracın **önceki kopyaları ve çalıştırmaları:** eski geçici klasörler, raporlar, kopyalar ve daha önce silinmiş dosyalar
+- Araçla ya da kontrolle ilgili **tarayıcı ve komut geçmişi** kayıtları (Chromium tabanlı tarayıcılar, Firefox, PowerShell / terminal geçmişi, Çalıştır ve Son kullanılanlar, indirme kaynağı kayıtları)
+- **İndirme yolu:** `hosts`, proxy ayarları, `curlrc` / `wgetrc`, ağ ortam değişkenleri, sahte `curl`, geçersiz imzalar, güvenilmeyen kök sertifikalar
+- **PowerShell / terminal ortamı:** IFEO yönlendirmeleri, sahte modüller, yabancı DLL'ler, hata ayıklayıcılar, taramaya müdahale eden arka plan script'leri ve araçlar
+- **Taramanın dayandığı kayıtlar:** olay günlükleri, saat değişiklikleri, kayıt servisleri, BAM, gizli sürücü ve bölümler
+
+Başlatıcılar `curlrc` / `wgetrc` dosyalarını yok sayar, Windows'ta doğrudan `System32\curl.exe` kullanır ve indirilen her dosyayı GitHub'daki commit SHA'sıyla karşılaştırır; dosya yolda değiştirilmişse başlatıcı durur.
+
+Bu kontroller tek başına da çalıştırılabilir: `security\SecurityCheck.ps1` (Windows) ve `security/security-check.sh` (Linux); parametreler aynıdır (`-Lang`, `-Mode`, `-Export`, `-NoElevate`). Kontrol kodunu değiştirdikten sonra `python3 security/sync.py` ile ana script'lere kopyalayın.
 
 ### Esinlenme
 
